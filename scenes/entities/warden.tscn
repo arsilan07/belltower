@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" path="res://materials/aged_bronze.tres" id="2_bronze"]
+[ext_resource type="Material" path="res://materials/forged_brass.tres" id="3_brass"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_warden"]
+radius = 0.45
+height = 2.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+size = Vector3(0.75, 1.05, 0.48)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_head"]
+top_radius = 0.22
+bottom_radius = 0.26
+height = 0.42
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_limb"]
+size = Vector3(0.22, 0.78, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gear"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.08
+radial_segments = 10
+
+[node name="Warden" type="CharacterBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("CapsuleShape3D_warden")
+
+[node name="Torso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_torso")
+
+[node name="ChestGear" type="MeshInstance3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.1, -0.24)
+material_override = ExtResource("3_brass")
+mesh = SubResource("CylinderMesh_gear")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0)
+material_override = ExtResource("2_bronze")
+mesh = SubResource("CylinderMesh_head")
+
+[node name="LegLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.39, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_limb")
+
+[node name="LegRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.39, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_limb")
+
+[node name="LanternCone" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 1.65, -0.35)
+light_color = Color(1, 0.72, 0.38, 1)
+light_energy = 3.2
+spot_range = 10.5
+spot_angle = 36.0

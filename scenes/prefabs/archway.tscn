@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/sandstone.tres" id="1_sand"]
+[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="2_slate"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pier"]
+size = Vector3(0.9, 3.6, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
+size = Vector3(0.9, 3.6, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+size = Vector3(4.2, 0.75, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(4.2, 0.75, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cap"]
+size = Vector3(1.1, 0.25, 1.2)
+
+[node name="Archway" type="StaticBody3D"]
+
+[node name="LeftPier" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.8, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_pier")
+
+[node name="LeftPierCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.8, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="RightPier" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.8, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_pier")
+
+[node name="RightPierCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.8, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="LintelCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95, 0)
+shape = SubResource("BoxShape3D_lintel")
+
+[node name="LeftCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 3.55, 0)
+material_override = ExtResource("2_slate")
+mesh = SubResource("BoxMesh_cap")
+
+[node name="RightCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 3.55, 0)
+material_override = ExtResource("2_slate")
+mesh = SubResource("BoxMesh_cap")

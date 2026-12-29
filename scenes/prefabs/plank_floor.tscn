@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_plank"]
+size = Vector3(2.4, 0.16, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plank"]
+size = Vector3(2.4, 0.16, 2.4)
+
+[node name="PlankFloor" type="StaticBody3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_plank")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+shape = SubResource("BoxShape3D_plank")

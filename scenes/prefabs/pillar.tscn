@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://materials/sandstone.tres" id="1_sand"]
+[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="2_slate"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(1.1, 0.35, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft"]
+size = Vector3(0.78, 3.6, 0.78)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.85, 4.2, 0.85)
+
+[node name="Pillar" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = ExtResource("2_slate")
+mesh = SubResource("BoxMesh_base")
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_shaft")
+
+[node name="Capital" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.02, 0)
+material_override = ExtResource("2_slate")
+mesh = SubResource("BoxMesh_base")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_col")

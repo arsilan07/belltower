@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_seat"]
+size = Vector3(2.2, 0.1, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+size = Vector3(0.14, 0.45, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(2.2, 0.55, 0.52)
+
+[node name="Bench" type="StaticBody3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_seat")
+
+[node name="LegLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.225, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.225, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_leg")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_col")

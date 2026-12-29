@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" path="res://materials/wrought_iron.tres" id="2_iron"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+top_radius = 0.36
+bottom_radius = 0.34
+height = 0.96
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+top_radius = 0.375
+bottom_radius = 0.375
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_barrel"]
+height = 0.96
+radius = 0.36
+
+[node name="Barrel" type="RigidBody3D"]
+mass = 14.0
+
+[node name="Body" type="MeshInstance3D" parent="."]
+material_override = ExtResource("1_cedar")
+mesh = SubResource("CylinderMesh_body")
+
+[node name="TopBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+material_override = ExtResource("2_iron")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="BottomBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+material_override = ExtResource("2_iron")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_barrel")

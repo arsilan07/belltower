@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://materials/wrought_iron.tres" id="1_iron"]
+[ext_resource type="Material" path="res://materials/lime_plaster.tres" id="2_wax"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+size = Vector3(0.16, 0.34, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.06, 0.06, 0.24)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_candle"]
+top_radius = 0.035
+bottom_radius = 0.04
+height = 0.22
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame"]
+albedo_color = Color(1, 0.78, 0.36, 1)
+emission_enabled = true
+emission = Color(1, 0.66, 0.22, 1)
+emission_energy_multiplier = 3.0
+
+[node name="CandleSconce" type="Node3D"]
+
+[node name="WallPlate" type="MeshInstance3D" parent="."]
+material_override = ExtResource("1_iron")
+mesh = SubResource("BoxMesh_plate")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.12)
+material_override = ExtResource("1_iron")
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Candle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.2)
+material_override = ExtResource("2_wax")
+mesh = SubResource("CylinderMesh_candle")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.55, 0, 0, 0, 0.3, 0, 0, 0, 0.55, 0, 0.22, 0.2)
+material_override = SubResource("StandardMaterial3D_flame")
+mesh = SubResource("CylinderMesh_candle")
+
+[node name="WarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.26)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.4
+omni_range = 6.5
+omni_attenuation = 1.6

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(1.8, 2.8, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shelf"]
+size = Vector3(1.7, 0.08, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(1.8, 2.8, 0.55)
+
+[node name="Bookcase" type="StaticBody3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.04)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_shelf")
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.04)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_shelf")
+
+[node name="Shelf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0.04)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_shelf")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_col")

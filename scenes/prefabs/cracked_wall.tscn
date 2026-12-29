@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/cracked_mortar.tres" id="1_mortar"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(3.2, 3.4, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crack"]
+size = Vector3(0.18, 1.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(3.2, 3.4, 0.55)
+
+[node name="CrackedWall" type="StaticBody3D"]
+
+[node name="Slab" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+material_override = ExtResource("1_mortar")
+mesh = SubResource("BoxMesh_wall")
+
+[node name="CrackSeam" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.966, -0.259, 0, 0.259, 0.966, 0, 0, 0, 1, -0.15, 1.6, 0)
+mesh = SubResource("BoxMesh_crack")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("BoxShape3D_wall")

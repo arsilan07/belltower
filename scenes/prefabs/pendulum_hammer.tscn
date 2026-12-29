@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://materials/wrought_iron.tres" id="1_iron"]
+[ext_resource type="Material" path="res://materials/aged_bronze.tres" id="2_bronze"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rod"]
+size = Vector3(0.14, 3.6, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+size = Vector3(0.95, 0.72, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_head"]
+size = Vector3(0.95, 0.72, 0.62)
+
+[node name="PendulumHammer" type="Node3D"]
+
+[node name="Rod" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)
+material_override = ExtResource("1_iron")
+mesh = SubResource("BoxMesh_rod")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.55, 0)
+material_override = ExtResource("2_bronze")
+mesh = SubResource("BoxMesh_head")
+
+[node name="HazardArea" type="Area3D" parent="Head"]
+
+[node name="Collision" type="CollisionShape3D" parent="Head/HazardArea"]
+shape = SubResource("BoxShape3D_head")

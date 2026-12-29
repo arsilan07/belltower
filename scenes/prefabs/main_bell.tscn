@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" path="res://materials/aged_bronze.tres" id="2_bronze"]
+[ext_resource type="Material" path="res://materials/forged_brass.tres" id="3_brass"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.32, 3.2, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam"]
+size = Vector3(2.8, 0.32, 0.36)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bell"]
+top_radius = 0.38
+bottom_radius = 0.72
+height = 1.15
+radial_segments = 12
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.1
+
+[node name="MainBell" type="Node3D"]
+
+[node name="FrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.6, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_post")
+
+[node name="FrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.6, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_post")
+
+[node name="TopBeam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_beam")
+
+[node name="BellBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+material_override = ExtResource("2_bronze")
+mesh = SubResource("CylinderMesh_bell")
+
+[node name="Clapper" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 0, 1.55, 0)
+material_override = ExtResource("3_brass")
+mesh = SubResource("CylinderMesh_bell")
+
+[node name="RingArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="RingArea"]
+shape = SubResource("SphereShape3D_interact")

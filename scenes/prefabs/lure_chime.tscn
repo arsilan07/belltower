@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://materials/wrought_iron.tres" id="1_iron"]
+[ext_resource type="Material" path="res://materials/forged_brass.tres" id="2_brass"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.08, 0.08, 0.65)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chime"]
+top_radius = 0.1
+bottom_radius = 0.2
+height = 0.42
+radial_segments = 10
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_target"]
+radius = 0.55
+
+[node name="LureChime" type="Node3D"]
+
+[node name="Bracket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.25)
+material_override = ExtResource("1_iron")
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Chime" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("CylinderMesh_chime")
+
+[node name="TargetArea" type="Area3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="TargetArea"]
+shape = SubResource("SphereShape3D_target")

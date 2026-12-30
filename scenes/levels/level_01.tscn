@@ -4,6 +4,9 @@
 [ext_resource type="Material" uid="uid://cxsi0j3vk0itv" path="res://materials/cobblestone.tres" id="2_cobble"]
 [ext_resource type="Material" uid="uid://bali0hmqykgov" path="res://materials/sandstone.tres" id="3_sand"]
 [ext_resource type="Material" uid="uid://docdg826ycl1v" path="res://materials/mossy_slate.tres" id="4_slate"]
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="16_cedar"]
+[ext_resource type="Material" path="res://materials/aged_bronze.tres" id="17_bronze"]
+[ext_resource type="Material" path="res://materials/muted_ivy.tres" id="18_ivy"]
 [ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="5_player"]
 [ext_resource type="PackedScene" uid="uid://cn4gb3teewl0u" path="res://scenes/prefabs/archway.tscn" id="6_arch"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/pillar.tscn" id="7_pillar"]
@@ -39,6 +42,21 @@ size = Vector3(24, 4.5, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
 size = Vector3(24, 4.5, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_awning"]
+size = Vector3(5.2, 0.18, 2.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spire"]
+size = Vector3(6.0, 22.0, 6.0)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spire_cap"]
+top_radius = 0.2
+bottom_radius = 4.2
+height = 7.0
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_ivy"]
+size = Vector3(3.2, 1.4, 0.25)
 
 [node name="Level01_OuterGatehouse" type="Node3D" unique_id=1779340149]
 
@@ -154,3 +172,28 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.8, 0, 2.5)
 
 [node name="Player" parent="." unique_id=1468369586 instance=ExtResource("5_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.1, 10.5)
+
+[node name="GateAwning" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -2.5, 3.4, 6.2)
+material_override = ExtResource("16_cedar")
+mesh = SubResource("BoxMesh_awning")
+
+[node name="IvyPatch1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1, 1.2, -3.5)
+material_override = ExtResource("18_ivy")
+mesh = SubResource("BoxMesh_ivy")
+
+[node name="IvyPatch2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.5, 4.0)
+material_override = ExtResource("18_ivy")
+mesh = SubResource("BoxMesh_ivy")
+
+[node name="DistantSpire" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 11.0, -34.0)
+material_override = ExtResource("3_sand")
+mesh = SubResource("BoxMesh_spire")
+
+[node name="DistantSpireCap" type="MeshInstance3D" parent="DistantSpire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, 0)
+material_override = ExtResource("17_bronze")
+mesh = SubResource("CylinderMesh_spire_cap")

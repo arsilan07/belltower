@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dma0p6pnsdism"]
+
+[ext_resource type="Environment" path="res://environments/env_interior.tres" id="1_env"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="2_cedar"]
+[ext_resource type="Material" path="res://materials/wrought_iron.tres" id="3_iron"]
+[ext_resource type="Material" path="res://materials/lime_plaster.tres" id="4_plaster"]
+[ext_resource type="Material" uid="uid://docdg826ycl1v" path="res://materials/mossy_slate.tres" id="5_slate"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/warden.tscn" id="7_warden"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/crate.tscn" id="13_crate"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/barrel.tscn" id="14_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/candle_sconce.tscn" id="15_sconce"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/bookcase.tscn" id="16_book"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(20, 0.65, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(20, 0.65, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hearth"]
+size = Vector3(7, 0.5, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hearth"]
+size = Vector3(7, 0.5, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kitchen_units"]
+size = Vector3(3.2, 2.8, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kitchen_units"]
+size = Vector3(3.2, 2.8, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_island"]
+size = Vector3(3, 0.9, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_island"]
+size = Vector3(3, 0.9, 1.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft"]
+size = Vector3(0.7, 3.8, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shaft"]
+size = Vector3(0.7, 3.8, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+size = Vector3(2.2, 2.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.2, 2.8, 0.8)
+
+[node name="Level03_StoneKitchen" type="Node3D" unique_id=1536714299]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=538351971]
+environment = ExtResource("1_env")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=662122132]
+transform = Transform3D(0.84, -0.36, 0.41, 0, 0.75, 0.66, -0.53, -0.54, 0.62, 0, 16, 0)
+light_color = Color(0.96, 0.84, 0.62, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="KitchenFloor" type="StaticBody3D" parent="." unique_id=1958398470]
+
+[node name="Mesh" type="MeshInstance3D" parent="KitchenFloor" unique_id=1633494237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.325, 0)
+material_override = ExtResource("2_cedar")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="KitchenFloor" unique_id=1778361604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.325, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Hearth" type="StaticBody3D" parent="." unique_id=1946601883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.325, -1.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hearth" unique_id=1594409061]
+material_override = ExtResource("5_slate")
+mesh = SubResource("BoxMesh_hearth")
+
+[node name="Collision" type="CollisionShape3D" parent="Hearth" unique_id=361628115]
+shape = SubResource("BoxShape3D_hearth")
+
+[node name="KitchenUnits" type="StaticBody3D" parent="." unique_id=1743114651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.4, -1.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="KitchenUnits" unique_id=529052405]
+material_override = ExtResource("4_plaster")
+mesh = SubResource("BoxMesh_kitchen_units")
+
+[node name="Collision" type="CollisionShape3D" parent="KitchenUnits" unique_id=1300510109]
+shape = SubResource("BoxShape3D_kitchen_units")
+
+[node name="CenterIsland" type="StaticBody3D" parent="." unique_id=173499333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CenterIsland" unique_id=273059570]
+material_override = ExtResource("3_iron")
+mesh = SubResource("BoxMesh_island")
+
+[node name="Collision" type="CollisionShape3D" parent="CenterIsland" unique_id=88858455]
+shape = SubResource("BoxShape3D_island")
+
+[node name="Shaft" type="StaticBody3D" parent="." unique_id=1701869748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.9, -1.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shaft" unique_id=1748108691]
+material_override = ExtResource("2_cedar")
+mesh = SubResource("BoxMesh_shaft")
+
+[node name="Collision" type="CollisionShape3D" parent="Shaft" unique_id=1953187671]
+shape = SubResource("BoxShape3D_shaft")
+
+[node name="ServingDoor" type="StaticBody3D" parent="." unique_id=1362288686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.4, -0.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="ServingDoor" unique_id=2121801495]
+material_override = ExtResource("4_plaster")
+mesh = SubResource("BoxMesh_door")
+
+[node name="Collision" type="CollisionShape3D" parent="ServingDoor" unique_id=2032812457]
+shape = SubResource("BoxShape3D_door")
+
+[node name="TorchLeft" type="Node3D" parent="." unique_id=640945328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.15, 1.2)
+
+[node name="TorchRight" type="Node3D" parent="." unique_id=1169980766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.15, 1.2)
+
+[node name="Warden1" parent="." unique_id=1384351389 instance=ExtResource("7_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.1, -2.8)
+
+[node name="Crate1" parent="." unique_id=1692158939 instance=ExtResource("13_crate")]
+transform = Transform3D(0.98, 0, 0.12, 0, 1, 0, -0.12, 0, 0.98, 3.8, 0.55, -0.4)
+
+[node name="Barrel1" parent="." unique_id=340077205 instance=ExtResource("14_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.55, -3.8)
+
+[node name="SconceLeft" parent="." unique_id=1192488365 instance=ExtResource("15_sconce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2, 0.6)
+
+[node name="SconceRight" parent="." unique_id=1819608236 instance=ExtResource("15_sconce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2, 0.6)
+
+[node name="Bookcase1" parent="." unique_id=292604157 instance=ExtResource("16_book")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.8, 2.2)
+
+[node name="Player" parent="." unique_id=427757749 instance=ExtResource("6_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.1, -2.5)

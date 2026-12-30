@@ -1,14 +1,13 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=3 uid="uid://b0tygivp7nrsj"]
 
-[ext_resource type="Environment" path="res://environments/env_afternoon.tres" id="1_env"]
-[ext_resource type="Material" path="res://materials/cobblestone.tres" id="2_cobble"]
-[ext_resource type="Material" path="res://materials/sandstone.tres" id="3_sand"]
-[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="4_slate"]
-[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="5_cedar"]
+[ext_resource type="Environment" uid="uid://rbrcbvk0vkik" path="res://environments/env_afternoon.tres" id="1_env"]
+[ext_resource type="Material" uid="uid://cxsi0j3vk0itv" path="res://materials/cobblestone.tres" id="2_cobble"]
+[ext_resource type="Material" uid="uid://bali0hmqykgov" path="res://materials/sandstone.tres" id="3_sand"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="5_cedar"]
 [ext_resource type="Material" path="res://materials/muted_ivy.tres" id="6_ivy"]
 [ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="7_player"]
 [ext_resource type="PackedScene" path="res://scenes/entities/warden.tscn" id="8_warden"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/archway.tscn" id="9_arch"]
+[ext_resource type="PackedScene" uid="uid://cn4gb3teewl0u" path="res://scenes/prefabs/archway.tscn" id="9_arch"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/pillar.tscn" id="10_pillar"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/wooden_stair.tscn" id="11_stair"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/railing.tscn" id="12_rail"]
@@ -49,133 +48,134 @@ size = Vector3(26, 4.8, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
 size = Vector3(26, 4.8, 0.8)
 
-[node name="Level02_CloisterWalk" type="Node3D"]
+[node name="Level02_CloisterWalk" type="Node3D" unique_id=1519778491]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1754794863]
 environment = ExtResource("1_env")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1806054135]
 transform = Transform3D(0.78, -0.42, 0.46, 0, 0.74, 0.67, -0.62, -0.52, 0.58, 0, 15, 0)
 light_color = Color(1, 0.9, 0.74, 1)
 light_energy = 1.6
 shadow_enabled = true
 directional_shadow_max_distance = 45.0
 
-[node name="CloisterFloor" type="StaticBody3D" parent="."]
+[node name="CloisterFloor" type="StaticBody3D" parent="." unique_id=248163447]
 
-[node name="Mesh" type="MeshInstance3D" parent="CloisterFloor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+[node name="Mesh" type="MeshInstance3D" parent="CloisterFloor" unique_id=980538435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 583.0187, -177.06999, 2.7218347)
 material_override = ExtResource("2_cobble")
 mesh = SubResource("BoxMesh_floor")
 
-[node name="Collision" type="CollisionShape3D" parent="CloisterFloor"]
+[node name="Collision" type="CollisionShape3D" parent="CloisterFloor" unique_id=2066768532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_floor")
 
-[node name="GardenBed" type="StaticBody3D" parent="."]
+[node name="GardenBed" type="StaticBody3D" parent="." unique_id=1657035141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.175, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="GardenBed"]
+[node name="Mesh" type="MeshInstance3D" parent="GardenBed" unique_id=179808156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6411953, -0.20346022, 11.022573)
 material_override = ExtResource("6_ivy")
 mesh = SubResource("BoxMesh_garden")
 
-[node name="Collision" type="CollisionShape3D" parent="GardenBed"]
+[node name="Collision" type="CollisionShape3D" parent="GardenBed" unique_id=1391052140]
 shape = SubResource("BoxShape3D_garden")
 
-[node name="TimberLoft" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.0, -7.5)
+[node name="TimberLoft" type="StaticBody3D" parent="." unique_id=2027430083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2, -7.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TimberLoft"]
+[node name="Mesh" type="MeshInstance3D" parent="TimberLoft" unique_id=956543710]
 material_override = ExtResource("5_cedar")
 mesh = SubResource("BoxMesh_loft")
 
-[node name="Collision" type="CollisionShape3D" parent="TimberLoft"]
+[node name="Collision" type="CollisionShape3D" parent="TimberLoft" unique_id=1011517406]
 shape = SubResource("BoxShape3D_loft")
 
-[node name="WallWest" type="StaticBody3D" parent="."]
+[node name="WallWest" type="StaticBody3D" parent="." unique_id=908076251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 2.4, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="WallWest"]
+[node name="Mesh" type="MeshInstance3D" parent="WallWest" unique_id=884313949]
 material_override = ExtResource("3_sand")
 mesh = SubResource("BoxMesh_wall_long")
 
-[node name="Collision" type="CollisionShape3D" parent="WallWest"]
+[node name="Collision" type="CollisionShape3D" parent="WallWest" unique_id=248813240]
 shape = SubResource("BoxShape3D_wall_long")
 
-[node name="WallEast" type="StaticBody3D" parent="."]
+[node name="WallEast" type="StaticBody3D" parent="." unique_id=254340315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 2.4, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="WallEast"]
+[node name="Mesh" type="MeshInstance3D" parent="WallEast" unique_id=652086834]
 material_override = ExtResource("3_sand")
 mesh = SubResource("BoxMesh_wall_long")
 
-[node name="Collision" type="CollisionShape3D" parent="WallEast"]
+[node name="Collision" type="CollisionShape3D" parent="WallEast" unique_id=1458628672]
 shape = SubResource("BoxShape3D_wall_long")
 
-[node name="WallNorth" type="StaticBody3D" parent="."]
+[node name="WallNorth" type="StaticBody3D" parent="." unique_id=1949121209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -14.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="WallNorth"]
+[node name="Mesh" type="MeshInstance3D" parent="WallNorth" unique_id=1137694792]
 material_override = ExtResource("3_sand")
 mesh = SubResource("BoxMesh_wall_end")
 
-[node name="Collision" type="CollisionShape3D" parent="WallNorth"]
+[node name="Collision" type="CollisionShape3D" parent="WallNorth" unique_id=490024251]
 shape = SubResource("BoxShape3D_wall_end")
 
-[node name="WallSouth" type="StaticBody3D" parent="."]
+[node name="WallSouth" type="StaticBody3D" parent="." unique_id=799838589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 14.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="WallSouth"]
+[node name="Mesh" type="MeshInstance3D" parent="WallSouth" unique_id=1863425679]
 material_override = ExtResource("3_sand")
 mesh = SubResource("BoxMesh_wall_end")
 
-[node name="Collision" type="CollisionShape3D" parent="WallSouth"]
+[node name="Collision" type="CollisionShape3D" parent="WallSouth" unique_id=1662780289]
 shape = SubResource("BoxShape3D_wall_end")
 
-[node name="SouthArch" parent="." instance=ExtResource("9_arch")]
+[node name="SouthArch" parent="." unique_id=216860711 instance=ExtResource("9_arch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 9.5)
 
-[node name="PillarW1" parent="." instance=ExtResource("10_pillar")]
+[node name="PillarW1" parent="." unique_id=1184369460 instance=ExtResource("10_pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.5)
 
-[node name="PillarW2" parent="." instance=ExtResource("10_pillar")]
+[node name="PillarW2" parent="." unique_id=804785986 instance=ExtResource("10_pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -3.5)
 
-[node name="PillarE1" parent="." instance=ExtResource("10_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 4.5)
+[node name="PillarE1" parent="." unique_id=1809960542 instance=ExtResource("10_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -0.56952953)
 
-[node name="PillarE2" parent="." instance=ExtResource("10_pillar")]
+[node name="PillarE2" parent="." unique_id=1225438426 instance=ExtResource("10_pillar")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -3.5)
 
-[node name="LoftStair" parent="." instance=ExtResource("11_stair")]
+[node name="LoftStair" parent="." unique_id=1421733429 instance=ExtResource("11_stair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -1.2)
 
-[node name="LoftRail" parent="." instance=ExtResource("12_rail")]
+[node name="LoftRail" parent="." unique_id=445375366 instance=ExtResource("12_rail")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.6, 2.2, -7.5)
 
-[node name="BrazierSouth" parent="." instance=ExtResource("13_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, 8.5)
+[node name="BrazierSouth" parent="." unique_id=760694905 instance=ExtResource("13_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8.5)
 
-[node name="BrazierNorth" parent="." instance=ExtResource("13_brazier")]
+[node name="BrazierNorth" parent="." unique_id=1606973617 instance=ExtResource("13_brazier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -10.5)
 
-[node name="LureChimeEast" parent="." instance=ExtResource("17_chime")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.8, 2.5, 2.0)
+[node name="LureChimeEast" parent="." unique_id=259671663 instance=ExtResource("17_chime")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.8, 2.5, 2)
 
-[node name="MainBell" parent="." instance=ExtResource("18_bell")]
+[node name="MainBell" parent="." unique_id=1753008326 instance=ExtResource("18_bell")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.2, -10.2)
 
-[node name="Warden1" parent="." instance=ExtResource("8_warden")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.1, -8.5)
+[node name="Warden1" parent="." unique_id=1949863833 instance=ExtResource("8_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1, -8.5)
 
-[node name="Crate1" parent="." instance=ExtResource("14_crate")]
-transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, -9.2, 0.45, 2.0)
+[node name="Crate1" parent="." unique_id=1928243121 instance=ExtResource("14_crate")]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, -9.2, 0.45, 2)
 
-[node name="Barrel1" parent="." instance=ExtResource("15_barrel")]
+[node name="Barrel1" parent="." unique_id=915672870 instance=ExtResource("15_barrel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.48, 0.8)
 
-[node name="Bench1" parent="." instance=ExtResource("16_bench")]
+[node name="Bench1" parent="." unique_id=202652530 instance=ExtResource("16_bench")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.35, 0.5)
 
-[node name="Player" parent="." instance=ExtResource("7_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.1, 12.0)
+[node name="Player" parent="." unique_id=364198466 instance=ExtResource("7_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.1, 12)

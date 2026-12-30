@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" path="res://materials/lime_plaster.tres" id="2_note"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pedestal"]
+size = Vector3(0.24, 1.05, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_desk"]
+size = Vector3(0.75, 0.08, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_page"]
+size = Vector3(0.56, 0.03, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.75, 1.15, 0.55)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_read"]
+radius = 1.6
+
+[node name="HintLectern" type="StaticBody3D"]
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="Desk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906, 0.423, 0, -0.423, 0.906, 0, 1.08, 0)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_desk")
+
+[node name="NotePage" type="MeshInstance3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("2_note")
+mesh = SubResource("BoxMesh_page")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
+shape = SubResource("BoxShape3D_col")
+
+[node name="ReadArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="ReadCol" type="CollisionShape3D" parent="ReadArea"]
+shape = SubResource("SphereShape3D_read")

@@ -179,16 +179,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.48, 0.8)
 [node name="Bench1" parent="." unique_id=202652530 instance=ExtResource("16_bench")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.35, 0.5)
 
-[node name="AwningEast" parent="." instance=ExtResource("20_awning")]
+[node name="AwningEast" parent="." unique_id=334149196 instance=ExtResource("20_awning")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.2, 0, 4.5)
 
-[node name="SpireLandmark" parent="." instance=ExtResource("19_spire")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0, -2.0, -38.0)
+[node name="SpireLandmark" parent="." unique_id=703333453 instance=ExtResource("19_spire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -2, -38)
 
-[node name="PatrolPointA" type="Marker3D" parent="."]
+[node name="PatrolPointA" type="Marker3D" parent="." unique_id=1573280158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.1, -8.5)
 
-[node name="PatrolPointB" type="Marker3D" parent="."]
+[node name="PatrolPointB" type="Marker3D" parent="." unique_id=131330696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.1, -8.5)
 
 [node name="Player" parent="." unique_id=364198466 instance=ExtResource("7_player")]

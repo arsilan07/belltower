@@ -15,9 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/prefabs/bench.tscn" id="13_bench"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/cracked_wall.tscn" id="14_cracked"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="15_bell"]
-[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="16_cedar"]
-[ext_resource type="Material" path="res://materials/aged_bronze.tres" id="17_bronze"]
-[ext_resource type="Material" path="res://materials/muted_ivy.tres" id="18_ivy"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/spire_landmark.tscn" id="16_spire"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/awning.tscn" id="17_awning"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(24, 0.5, 28)
@@ -43,21 +42,6 @@ size = Vector3(24, 4.5, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
 size = Vector3(24, 4.5, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_awning"]
-size = Vector3(5.2, 0.18, 2.8)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ivy"]
-size = Vector3(3.2, 1.4, 0.25)
-
-[sub_resource type="BoxMesh" id="BoxMesh_spire"]
-size = Vector3(6, 22, 6)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_spire_cap"]
-top_radius = 0.2
-bottom_radius = 4.2
-height = 7.0
-radial_segments = 6
-
 [node name="Level01_OuterGatehouse" type="Node3D" unique_id=1779340149]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2019749650]
@@ -73,7 +57,7 @@ directional_shadow_max_distance = 45.0
 [node name="CourtyardFloor" type="StaticBody3D" parent="." unique_id=1879257212]
 
 [node name="Mesh" type="MeshInstance3D" parent="CourtyardFloor" unique_id=720391684]
-transform = Transform3D(-0.79817563, -0.057354584, -0.59968805, -0.061148275, 0.9980297, -0.014065063, 0.5993134, 0.025443569, -0.8001101, 10.647295, -2.4533815, -4.3548527)
+transform = Transform3D(-0.10306504, 0.28203958, -0.95385075, 0.105476044, 0.95664984, 0.2714701, 0.9890664, -0.07262934, -0.12834562, 10.647295, -2.4533815, -4.3548527)
 material_override = ExtResource("2_cobble")
 mesh = SubResource("BoxMesh_floor")
 
@@ -156,7 +140,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 7.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2, -6)
 
 [node name="CrackedWall" parent="." unique_id=1124264045 instance=ExtResource("14_cracked")]
-transform = Transform3D(0.019521827, 0.99911857, -0.03715871, -0.99899346, 0.017990548, -0.04110626, -0.040401928, 0.037924085, 0.9984643, 3.31956, -1.4153752, -1.2750468)
+transform = Transform3D(0.99689215, -0.06610568, 0.042849157, 0.06762913, 0.99709165, -0.0351355, -0.04040188, 0.037924156, 0.9984635, 3.31956, -1.4153752, -1.2750468)
 
 [node name="MainBell" parent="." unique_id=1467490351 instance=ExtResource("15_bell")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2, -9.5)
@@ -173,27 +157,8 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.8, 0, 2.5)
 [node name="Player" parent="." unique_id=1468369586 instance=ExtResource("5_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.1, 10.5)
 
-[node name="GateAwning" type="MeshInstance3D" parent="." unique_id=1893254602]
-transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -2.5, 3.4, 6.2)
-material_override = ExtResource("16_cedar")
-mesh = SubResource("BoxMesh_awning")
+[node name="AwningWest" parent="." instance=ExtResource("17_awning")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.2, 0, 5.0)
 
-[node name="IvyPatch1" type="MeshInstance3D" parent="." unique_id=1039254201]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1, 1.2, -3.5)
-material_override = ExtResource("18_ivy")
-mesh = SubResource("BoxMesh_ivy")
-
-[node name="IvyPatch2" type="MeshInstance3D" parent="." unique_id=122089125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.5, 4)
-material_override = ExtResource("18_ivy")
-mesh = SubResource("BoxMesh_ivy")
-
-[node name="DistantSpire" type="MeshInstance3D" parent="." unique_id=569923507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 11, -34)
-material_override = ExtResource("3_sand")
-mesh = SubResource("BoxMesh_spire")
-
-[node name="DistantSpireCap" type="MeshInstance3D" parent="DistantSpire" unique_id=1261749978]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, 0)
-material_override = ExtResource("17_bronze")
-mesh = SubResource("CylinderMesh_spire_cap")
+[node name="SpireLandmark" parent="." instance=ExtResource("16_spire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0, -2.0, -34.0)

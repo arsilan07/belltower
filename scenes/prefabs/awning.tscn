@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="2_slate"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.18, 2.8, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof"]
+size = Vector3(4.2, 0.16, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_post"]
+size = Vector3(0.18, 2.8, 0.18)
+
+[node name="Awning" type="StaticBody3D"]
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.4, 0.9)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_post")
+
+[node name="PostLeftCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.4, 0.9)
+shape = SubResource("BoxShape3D_post")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.4, 0.9)
+material_override = ExtResource("1_cedar")
+mesh = SubResource("BoxMesh_post")
+
+[node name="PostRightCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.4, 0.9)
+shape = SubResource("BoxShape3D_post")
+
+[node name="SlopedRoof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.34, 0, 0.34, 0.94, 0, 2.75, 0)
+material_override = ExtResource("2_slate")
+mesh = SubResource("BoxMesh_roof")

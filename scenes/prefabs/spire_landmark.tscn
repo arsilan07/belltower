@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://materials/sandstone.tres" id="1_sand"]
+[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="2_slate"]
+[ext_resource type="Material" path="res://materials/aged_bronze.tres" id="3_bronze"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower"]
+size = Vector3(4.5, 22.0, 4.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_roof"]
+top_radius = 0.2
+bottom_radius = 3.4
+height = 7.5
+radial_segments = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bell"]
+top_radius = 0.5
+bottom_radius = 0.9
+height = 1.4
+radial_segments = 10
+
+[node name="SpireLandmark" type="Node3D"]
+
+[node name="TowerShaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.0, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_tower")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 0, 25.75, 0)
+material_override = ExtResource("2_slate")
+mesh = SubResource("CylinderMesh_roof")
+
+[node name="SpireBell" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.5, 0)
+material_override = ExtResource("3_bronze")
+mesh = SubResource("CylinderMesh_bell")

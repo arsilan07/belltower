@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/sandstone.tres" id="1_sand"]
+[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="2_cedar"]
+[ext_resource type="Material" path="res://materials/forged_brass.tres" id="3_brass"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.55, 3.4, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+size = Vector3(3.4, 0.6, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+size = Vector3(2.2, 3.0, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.2, 3.0, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
+size = Vector3(2.4, 2.8, 1.8)
+
+[node name="BelfryExitGate" type="StaticBody3D"]
+
+[node name="LeftPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.7, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_post")
+
+[node name="RightPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.7, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+material_override = ExtResource("1_sand")
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="DoorLeaf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = ExtResource("2_cedar")
+mesh = SubResource("BoxMesh_door")
+
+[node name="BrassRing" type="MeshInstance3D" parent="DoorLeaf"]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 1.4, 0.72, -0.1, 0)
+material_override = ExtResource("3_brass")
+mesh = SubResource("BoxMesh_door")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="ExitArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+
+[node name="ExitCol" type="CollisionShape3D" parent="ExitArea"]
+shape = SubResource("BoxShape3D_exit")

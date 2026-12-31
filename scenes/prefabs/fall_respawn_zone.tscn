@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
+size = Vector3(60, 4, 60)
+
+[node name="FallRespawnZone" type="Area3D"]
+
+[node name="ZoneCol" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_zone")

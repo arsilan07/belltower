@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="1_slate"]
+[ext_resource type="Material" path="res://materials/wrought_iron.tres" id="2_iron"]
+[ext_resource type="Material" path="res://materials/forged_brass.tres" id="3_brass"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(0.75, 0.9, 0.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.1, 0.95, 0.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_knob"]
+radius = 0.11
+height = 0.22
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.75, 0.9, 0.65)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pull"]
+radius = 1.6
+
+[node name="CounterweightLever" type="StaticBody3D"]
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("1_slate")
+mesh = SubResource("BoxMesh_base")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_col")
+
+[node name="LeverPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, -0.5, 0, 0.5, 0.866, 0, 0.9, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("2_iron")
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Knob" type="MeshInstance3D" parent="LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+material_override = ExtResource("3_brass")
+mesh = SubResource("SphereMesh_knob")
+
+[node name="PullArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+
+[node name="PullCol" type="CollisionShape3D" parent="PullArea"]
+shape = SubResource("SphereShape3D_pull")

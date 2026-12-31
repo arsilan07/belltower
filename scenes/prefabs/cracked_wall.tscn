@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c78cmfgj0uvug"]
 
+[ext_resource type="Script" uid="uid://dubx6l80i3hwv" path="res://scripts/cracked_wall.gd" id="1_b7wqp"]
 [ext_resource type="Material" path="res://materials/cracked_mortar.tres" id="1_mortar"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wall"]
@@ -12,6 +13,9 @@ size = Vector3(0.18, 1.9, 0.6)
 size = Vector3(3.2, 3.4, 0.55)
 
 [node name="CrackedWall" type="StaticBody3D" unique_id=816783035]
+script = ExtResource("1_b7wqp")
+chunk_count = null
+break_impulse = null
 
 [node name="Slab" type="MeshInstance3D" parent="." unique_id=372244534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

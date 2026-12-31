@@ -14,6 +14,11 @@
 [ext_resource type="PackedScene" path="res://scenes/prefabs/lure_chime.tscn" id="12_chime"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/crate.tscn" id="13_crate"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="14_bell"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/fall_respawn_zone.tscn" id="15_fall"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/hint_lectern.tscn" id="16_lectern"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/spire_landmark.tscn" id="17_spire"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="18_hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="19_pause"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_pier"]
 size = Vector3(12, 0.8, 10)
@@ -130,3 +135,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.5)
 
 [node name="Player" parent="." unique_id=1293428104 instance=ExtResource("5_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 16.5)
+
+[node name="FallRespawnZone" parent="." instance=ExtResource("15_fall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.0, 0)
+
+[node name="HintLectern" parent="." instance=ExtResource("16_lectern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 13.5)
+
+[node name="SpireLandmark" parent="." instance=ExtResource("17_spire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0, -42.0)
+
+[node name="PatrolPointA" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.1, -13.0)
+
+[node name="PatrolPointB" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0.1, -13.0)
+
+[node name="HUD" parent="." instance=ExtResource("18_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("19_pause")]

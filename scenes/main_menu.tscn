@@ -1,70 +1,70 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://batky75vnv342"]
 
-[ext_resource type="Environment" path="res://environments/env_afternoon.tres" id="1_env"]
-[ext_resource type="Material" path="res://materials/cobblestone.tres" id="2_cobble"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/archway.tscn" id="3_arch"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/brazier.tscn" id="4_brazier"]
+[ext_resource type="Environment" uid="uid://rbrcbvk0vkik" path="res://environments/env_afternoon.tres" id="1_env"]
+[ext_resource type="Material" uid="uid://cxsi0j3vk0itv" path="res://materials/cobblestone.tres" id="2_cobble"]
+[ext_resource type="PackedScene" uid="uid://cn4gb3teewl0u" path="res://scenes/prefabs/archway.tscn" id="3_arch"]
+[ext_resource type="PackedScene" uid="uid://dinui7qtviijd" path="res://scenes/prefabs/brazier.tscn" id="4_brazier"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="5_bell"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
-size = Vector3(16, 0.4, 16)
+size = Vector3(15.913086, 0.4, 16)
 
-[node name="MainMenu" type="Node3D"]
+[node name="MainMenu" type="Node3D" unique_id=901025649]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1134437584]
 environment = ExtResource("1_env")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=2061698176]
 transform = Transform3D(0.82, -0.38, 0.43, 0, 0.75, 0.66, -0.57, -0.54, 0.62, 0, 12, 0)
 light_color = Color(1, 0.9, 0.74, 1)
 light_energy = 1.65
 shadow_enabled = true
 
-[node name="CourtyardFloor" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+[node name="CourtyardFloor" type="MeshInstance3D" parent="." unique_id=1692263824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.294727, -3.0365024, -6.566059)
 material_override = ExtResource("2_cobble")
 mesh = SubResource("BoxMesh_floor")
 
-[node name="GateArch" parent="." instance=ExtResource("3_arch")]
+[node name="GateArch" parent="." unique_id=2023546871 instance=ExtResource("3_arch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
 
-[node name="BrazierLeft" parent="." instance=ExtResource("4_brazier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 0, -1.5)
+[node name="BrazierLeft" parent="." unique_id=716925042 instance=ExtResource("4_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1.5)
 
-[node name="MainBell" parent="." instance=ExtResource("5_bell")]
+[node name="MainBell" parent="." unique_id=1170614859 instance=ExtResource("5_bell")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
 
-[node name="MenuCamera" type="Camera3D" parent="."]
+[node name="MenuCamera" type="Camera3D" parent="." unique_id=758075688]
 transform = Transform3D(0.96, 0.05, -0.27, 0, 0.98, 0.18, 0.28, -0.17, 0.94, -2.2, 2.1, 4.5)
 fov = 65.0
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=58559797]
 
-[node name="Panel" type="VBoxContainer" parent="UI"]
+[node name="Panel" type="VBoxContainer" parent="UI" unique_id=1561053033]
 offset_left = 72.0
 offset_top = 180.0
 offset_right = 360.0
 offset_bottom = 420.0
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="UI/Panel"]
+[node name="Title" type="Label" parent="UI/Panel" unique_id=451770408]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_font_sizes/font_size = 44
 text = "BELLTOWER"
 
-[node name="Subtitle" type="Label" parent="UI/Panel"]
+[node name="Subtitle" type="Label" parent="UI/Panel" unique_id=1806386673]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.72, 0.56, 1)
 theme_override_font_sizes/font_size = 16
 text = "Alpine Monastery & Clockwork Spire"
 
-[node name="PlayButton" type="Button" parent="UI/Panel"]
+[node name="PlayButton" type="Button" parent="UI/Panel" unique_id=2039262509]
 custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 text = "Begin Ascent"
 
-[node name="QuitButton" type="Button" parent="UI/Panel"]
+[node name="QuitButton" type="Button" parent="UI/Panel" unique_id=1163343515]
 custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 text = "Quit"

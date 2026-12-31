@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://b8g8ihdb5sslq"]
 
-[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="1_cedar"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_step"]
 size = Vector3(2.2, 0.25, 0.55)
@@ -8,38 +8,38 @@ size = Vector3(2.2, 0.25, 0.55)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
 size = Vector3(2.2, 0.25, 3.8)
 
-[node name="WoodenStair" type="StaticBody3D"]
+[node name="WoodenStair" type="StaticBody3D" unique_id=1597418010]
 
-[node name="Step1" type="MeshInstance3D" parent="."]
+[node name="Step1" type="MeshInstance3D" parent="." unique_id=2129686393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 1.35)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_step")
 
-[node name="Step2" type="MeshInstance3D" parent="."]
+[node name="Step2" type="MeshInstance3D" parent="." unique_id=1956594011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.85)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_step")
 
-[node name="Step3" type="MeshInstance3D" parent="."]
+[node name="Step3" type="MeshInstance3D" parent="." unique_id=1884443081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0.35)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_step")
 
-[node name="Step4" type="MeshInstance3D" parent="."]
+[node name="Step4" type="MeshInstance3D" parent="." unique_id=1763848954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.15)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_step")
 
-[node name="Step5" type="MeshInstance3D" parent="."]
+[node name="Step5" type="MeshInstance3D" parent="." unique_id=1004198700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, -0.65)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_step")
 
-[node name="Step6" type="MeshInstance3D" parent="."]
+[node name="Step6" type="MeshInstance3D" parent="." unique_id=1256036164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -1.15)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_step")
 
-[node name="RampCol" type="CollisionShape3D" parent="."]
+[node name="RampCol" type="CollisionShape3D" parent="." unique_id=600306515]
 transform = Transform3D(1, 0, 0, 0, 0.832, -0.555, 0, 0.555, 0.832, 0, 0.9, 0.1)
 shape = SubResource("BoxShape3D_ramp")

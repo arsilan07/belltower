@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://dc4m5yswbipor"]
 
-[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Script" uid="uid://co06lc2w7bsdu" path="res://scripts/warden.gd" id="1_plvfy"]
 [ext_resource type="Material" path="res://materials/aged_bronze.tres" id="2_bronze"]
 [ext_resource type="Material" path="res://materials/forged_brass.tres" id="3_brass"]
 
@@ -11,6 +12,12 @@ height = 2.1
 [sub_resource type="BoxMesh" id="BoxMesh_torso"]
 size = Vector3(0.75, 1.05, 0.48)
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_gear"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.08
+radial_segments = 10
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_head"]
 top_radius = 0.22
 bottom_radius = 0.26
@@ -20,44 +27,44 @@ radial_segments = 10
 [sub_resource type="BoxMesh" id="BoxMesh_limb"]
 size = Vector3(0.22, 0.78, 0.22)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_gear"]
-top_radius = 0.18
-bottom_radius = 0.18
-height = 0.08
-radial_segments = 10
+[node name="Warden" type="CharacterBody3D" unique_id=295401559]
+script = ExtResource("1_plvfy")
+patrol_speed = null
+chase_speed = null
+detect_range = null
+point_a = null
+point_b = null
 
-[node name="Warden" type="CharacterBody3D"]
-
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=722724121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 shape = SubResource("CapsuleShape3D_warden")
 
-[node name="Torso" type="MeshInstance3D" parent="."]
+[node name="Torso" type="MeshInstance3D" parent="." unique_id=1476770461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_torso")
 
-[node name="ChestGear" type="MeshInstance3D" parent="Torso"]
+[node name="ChestGear" type="MeshInstance3D" parent="Torso" unique_id=1421268709]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.1, -0.24)
 material_override = ExtResource("3_brass")
 mesh = SubResource("CylinderMesh_gear")
 
-[node name="Head" type="MeshInstance3D" parent="."]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=241503814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0)
 material_override = ExtResource("2_bronze")
 mesh = SubResource("CylinderMesh_head")
 
-[node name="LegLeft" type="MeshInstance3D" parent="."]
+[node name="LegLeft" type="MeshInstance3D" parent="." unique_id=1009533243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.39, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_limb")
 
-[node name="LegRight" type="MeshInstance3D" parent="."]
+[node name="LegRight" type="MeshInstance3D" parent="." unique_id=1572877267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.39, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_limb")
 
-[node name="LanternCone" type="SpotLight3D" parent="."]
+[node name="LanternCone" type="SpotLight3D" parent="." unique_id=1261094384]
 transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 1.65, -0.35)
 light_color = Color(1, 0.72, 0.38, 1)
 light_energy = 3.2

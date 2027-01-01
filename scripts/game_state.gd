@@ -55,7 +55,13 @@ func set_objective(text: String) -> void:
 func post_message(text: String) -> void:
 	message_posted.emit(text)
 
+func sync_current_level() -> void:
+	var scene := get_tree().current_scene
+	if scene and LEVELS.has(scene.scene_file_path):
+		current_level_index = LEVELS.find(scene.scene_file_path)
+
 func get_current_level_name() -> String:
+	sync_current_level()
 	if current_level_index >= 0 and current_level_index < LEVEL_NAMES.size():
 		return LEVEL_NAMES[current_level_index]
 	return "Belltower"
@@ -72,7 +78,9 @@ func load_level(index: int) -> void:
 	get_tree().change_scene_to_file(LEVELS[index])
 
 func next_level() -> void:
+	sync_current_level()
 	load_level(current_level_index + 1)
 
 func restart_level() -> void:
+	sync_current_level()
 	load_level(current_level_index)

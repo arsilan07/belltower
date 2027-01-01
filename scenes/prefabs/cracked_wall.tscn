@@ -14,8 +14,6 @@ size = Vector3(3.2, 3.4, 0.55)
 
 [node name="CrackedWall" type="StaticBody3D" unique_id=816783035]
 script = ExtResource("1_b7wqp")
-chunk_count = null
-break_impulse = null
 
 [node name="Slab" type="MeshInstance3D" parent="." unique_id=372244534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

@@ -1,9 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fall_respawn_zone.gd" id="1_fall"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
 size = Vector3(60, 4, 60)
 
 [node name="FallRespawnZone" type="Area3D"]
+script = ExtResource("1_fall")
 
 [node name="ZoneCol" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_zone")

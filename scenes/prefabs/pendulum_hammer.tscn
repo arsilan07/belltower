@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://nw67qqn3lbon"]
 
+[ext_resource type="Script" uid="uid://u0i2paoenj14" path="res://scripts/pendulum_hammer.gd" id="1_hqra6"]
 [ext_resource type="Material" path="res://materials/wrought_iron.tres" id="1_iron"]
 [ext_resource type="Material" path="res://materials/aged_bronze.tres" id="2_bronze"]
 
@@ -13,6 +14,7 @@ size = Vector3(0.95, 0.72, 0.62)
 size = Vector3(0.95, 0.72, 0.62)
 
 [node name="PendulumHammer" type="Node3D" unique_id=1527987254]
+script = ExtResource("1_hqra6")
 
 [node name="Rod" type="MeshInstance3D" parent="." unique_id=623892216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)

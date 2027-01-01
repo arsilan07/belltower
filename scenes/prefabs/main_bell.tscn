@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://cv6wcytphmrv8"]
 
-[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Script" uid="uid://bkie17pg2o00d" path="res://scripts/main_bell.gd" id="1_oy7gt"]
 [ext_resource type="Material" path="res://materials/aged_bronze.tres" id="2_bronze"]
 [ext_resource type="Material" path="res://materials/forged_brass.tres" id="3_brass"]
 
@@ -19,35 +20,37 @@ radial_segments = 12
 [sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
 radius = 2.1
 
-[node name="MainBell" type="Node3D"]
+[node name="MainBell" type="Node3D" unique_id=1339821476]
+script = ExtResource("1_oy7gt")
+next_delay = null
 
-[node name="FrameLeft" type="MeshInstance3D" parent="."]
+[node name="FrameLeft" type="MeshInstance3D" parent="." unique_id=1660935224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.6, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_post")
 
-[node name="FrameRight" type="MeshInstance3D" parent="."]
+[node name="FrameRight" type="MeshInstance3D" parent="." unique_id=1285539894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.6, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_post")
 
-[node name="TopBeam" type="MeshInstance3D" parent="."]
+[node name="TopBeam" type="MeshInstance3D" parent="." unique_id=711471732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_beam")
 
-[node name="BellBody" type="MeshInstance3D" parent="."]
+[node name="BellBody" type="MeshInstance3D" parent="." unique_id=45031521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 material_override = ExtResource("2_bronze")
 mesh = SubResource("CylinderMesh_bell")
 
-[node name="Clapper" type="MeshInstance3D" parent="."]
+[node name="Clapper" type="MeshInstance3D" parent="." unique_id=1909358658]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 0, 1.55, 0)
 material_override = ExtResource("3_brass")
 mesh = SubResource("CylinderMesh_bell")
 
-[node name="RingArea" type="Area3D" parent="."]
+[node name="RingArea" type="Area3D" parent="." unique_id=1194372747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 
-[node name="Collision" type="CollisionShape3D" parent="RingArea"]
+[node name="Collision" type="CollisionShape3D" parent="RingArea" unique_id=720601318]
 shape = SubResource("SphereShape3D_interact")

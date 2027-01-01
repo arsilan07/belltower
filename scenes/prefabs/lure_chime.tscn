@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://cosd86wsavk2r"]
 
 [ext_resource type="Material" path="res://materials/wrought_iron.tres" id="1_iron"]
+[ext_resource type="Script" uid="uid://7ukvbf1gyvji" path="res://scripts/lure_chime.gd" id="1_ssgcp"]
 [ext_resource type="Material" path="res://materials/forged_brass.tres" id="2_brass"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_arm"]
@@ -15,19 +16,20 @@ radial_segments = 10
 [sub_resource type="SphereShape3D" id="SphereShape3D_target"]
 radius = 0.55
 
-[node name="LureChime" type="Node3D"]
+[node name="LureChime" type="Node3D" unique_id=2099132297]
+script = ExtResource("1_ssgcp")
 
-[node name="Bracket" type="MeshInstance3D" parent="."]
+[node name="Bracket" type="MeshInstance3D" parent="." unique_id=319401075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.25)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_arm")
 
-[node name="Chime" type="MeshInstance3D" parent="."]
+[node name="Chime" type="MeshInstance3D" parent="." unique_id=758854039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = ExtResource("2_brass")
 mesh = SubResource("CylinderMesh_chime")
 
-[node name="TargetArea" type="Area3D" parent="."]
+[node name="TargetArea" type="Area3D" parent="." unique_id=317853078]
 
-[node name="Collision" type="CollisionShape3D" parent="TargetArea"]
+[node name="Collision" type="CollisionShape3D" parent="TargetArea" unique_id=1514160939]
 shape = SubResource("SphereShape3D_target")

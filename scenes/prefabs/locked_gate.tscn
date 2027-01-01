@@ -1,7 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://bvs1nfo13b41n"]
 
+[ext_resource type="Script" uid="uid://drs74fslnpuge" path="res://scripts/locked_gate.gd" id="1_h786e"]
 [ext_resource type="Material" path="res://materials/wrought_iron.tres" id="1_iron"]
 [ext_resource type="Material" path="res://materials/forged_brass.tres" id="2_brass"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
+size = Vector3(2.4, 2.8, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bar"]
 size = Vector3(0.08, 2.8, 0.08)
@@ -12,62 +16,63 @@ size = Vector3(2.4, 0.12, 0.1)
 [sub_resource type="BoxMesh" id="BoxMesh_lock"]
 size = Vector3(0.24, 0.32, 0.14)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
-size = Vector3(2.4, 2.8, 0.2)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger"]
 size = Vector3(2.6, 2.4, 1.8)
 
-[node name="LockedGate" type="StaticBody3D"]
+[node name="LockedGate" type="StaticBody3D" unique_id=81797218]
+script = ExtResource("1_h786e")
+required_key_id = null
+open_offset = null
+open_duration = null
 
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=332361608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 shape = SubResource("BoxShape3D_gate")
 
-[node name="Bars" type="Node3D" parent="."]
+[node name="Bars" type="Node3D" parent="." unique_id=675562087]
 
-[node name="Bar1" type="MeshInstance3D" parent="Bars"]
+[node name="Bar1" type="MeshInstance3D" parent="Bars" unique_id=955246916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.4, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_bar")
 
-[node name="Bar2" type="MeshInstance3D" parent="Bars"]
+[node name="Bar2" type="MeshInstance3D" parent="Bars" unique_id=1734867656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.4, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_bar")
 
-[node name="Bar3" type="MeshInstance3D" parent="Bars"]
+[node name="Bar3" type="MeshInstance3D" parent="Bars" unique_id=1915031961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_bar")
 
-[node name="Bar4" type="MeshInstance3D" parent="Bars"]
+[node name="Bar4" type="MeshInstance3D" parent="Bars" unique_id=1954520632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.4, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_bar")
 
-[node name="Bar5" type="MeshInstance3D" parent="Bars"]
+[node name="Bar5" type="MeshInstance3D" parent="Bars" unique_id=1739039500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.4, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_bar")
 
-[node name="CrossTop" type="MeshInstance3D" parent="Bars"]
+[node name="CrossTop" type="MeshInstance3D" parent="Bars" unique_id=727085559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_rail")
 
-[node name="CrossBottom" type="MeshInstance3D" parent="Bars"]
+[node name="CrossBottom" type="MeshInstance3D" parent="Bars" unique_id=107302477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 material_override = ExtResource("1_iron")
 mesh = SubResource("BoxMesh_rail")
 
-[node name="LockPlate" type="MeshInstance3D" parent="Bars"]
+[node name="LockPlate" type="MeshInstance3D" parent="Bars" unique_id=379425531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 material_override = ExtResource("2_brass")
 mesh = SubResource("BoxMesh_lock")
 
-[node name="InteractArea" type="Area3D" parent="."]
+[node name="InteractArea" type="Area3D" parent="." unique_id=1789522901]
 
-[node name="TriggerCol" type="CollisionShape3D" parent="InteractArea"]
+[node name="TriggerCol" type="CollisionShape3D" parent="InteractArea" unique_id=1289878529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("BoxShape3D_trigger")

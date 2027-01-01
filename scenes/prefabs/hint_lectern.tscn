@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://du0rkxthtv7i3"]
 
-[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="1_cedar"]
+[ext_resource type="Script" uid="uid://mibw58vbcg28" path="res://scripts/hint_lectern.gd" id="1_qqk61"]
 [ext_resource type="Material" path="res://materials/lime_plaster.tres" id="2_note"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_pedestal"]
@@ -18,29 +19,33 @@ size = Vector3(0.75, 1.15, 0.55)
 [sub_resource type="SphereShape3D" id="SphereShape3D_read"]
 radius = 1.6
 
-[node name="HintLectern" type="StaticBody3D"]
+[node name="HintLectern" type="StaticBody3D" unique_id=638470533]
+script = ExtResource("1_qqk61")
+hint_text = null
+objective_update = null
+lectern_title = null
 
-[node name="Pedestal" type="MeshInstance3D" parent="."]
+[node name="Pedestal" type="MeshInstance3D" parent="." unique_id=1795398234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_pedestal")
 
-[node name="Desk" type="MeshInstance3D" parent="."]
+[node name="Desk" type="MeshInstance3D" parent="." unique_id=1198871011]
 transform = Transform3D(1, 0, 0, 0, 0.906, 0.423, 0, -0.423, 0.906, 0, 1.08, 0)
 material_override = ExtResource("1_cedar")
 mesh = SubResource("BoxMesh_desk")
 
-[node name="NotePage" type="MeshInstance3D" parent="Desk"]
+[node name="NotePage" type="MeshInstance3D" parent="Desk" unique_id=1935466114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = ExtResource("2_note")
 mesh = SubResource("BoxMesh_page")
 
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1773709570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
 shape = SubResource("BoxShape3D_col")
 
-[node name="ReadArea" type="Area3D" parent="."]
+[node name="ReadArea" type="Area3D" parent="." unique_id=1914659808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 
-[node name="ReadCol" type="CollisionShape3D" parent="ReadArea"]
+[node name="ReadCol" type="CollisionShape3D" parent="ReadArea" unique_id=734356912]
 shape = SubResource("SphereShape3D_read")

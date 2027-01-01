@@ -1,24 +1,24 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene format=3 uid="uid://dhqvcoyhqso7k"]
 
-[ext_resource type="Environment" path="res://environments/env_afternoon.tres" id="1_env"]
-[ext_resource type="Material" path="res://materials/mossy_slate.tres" id="2_slate"]
-[ext_resource type="Material" path="res://materials/sandstone.tres" id="3_sand"]
-[ext_resource type="Material" path="res://materials/dark_cedar.tres" id="4_cedar"]
-[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="5_player"]
-[ext_resource type="PackedScene" path="res://scenes/entities/warden.tscn" id="6_warden"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/archway.tscn" id="7_arch"]
+[ext_resource type="Environment" uid="uid://rbrcbvk0vkik" path="res://environments/env_afternoon.tres" id="1_env"]
+[ext_resource type="Material" uid="uid://docdg826ycl1v" path="res://materials/mossy_slate.tres" id="2_slate"]
+[ext_resource type="Material" uid="uid://bali0hmqykgov" path="res://materials/sandstone.tres" id="3_sand"]
+[ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="4_cedar"]
+[ext_resource type="PackedScene" uid="uid://b874tcxxt5xc2" path="res://scenes/entities/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" uid="uid://dc4m5yswbipor" path="res://scenes/entities/warden.tscn" id="6_warden"]
+[ext_resource type="PackedScene" uid="uid://cn4gb3teewl0u" path="res://scenes/prefabs/archway.tscn" id="7_arch"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/pillar.tscn" id="8_pillar"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/wooden_stair.tscn" id="9_stair"]
+[ext_resource type="PackedScene" uid="uid://b8g8ihdb5sslq" path="res://scenes/prefabs/wooden_stair.tscn" id="9_stair"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/railing.tscn" id="10_rail"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/brazier.tscn" id="11_brazier"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/pendulum_hammer.tscn" id="12_hammer"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/lure_chime.tscn" id="13_chime"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/cracked_wall.tscn" id="14_cracked"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="15_bell"]
+[ext_resource type="PackedScene" uid="uid://dinui7qtviijd" path="res://scenes/prefabs/brazier.tscn" id="11_brazier"]
+[ext_resource type="PackedScene" uid="uid://nw67qqn3lbon" path="res://scenes/prefabs/pendulum_hammer.tscn" id="12_hammer"]
+[ext_resource type="PackedScene" uid="uid://cosd86wsavk2r" path="res://scenes/prefabs/lure_chime.tscn" id="13_chime"]
+[ext_resource type="PackedScene" uid="uid://c78cmfgj0uvug" path="res://scenes/prefabs/cracked_wall.tscn" id="14_cracked"]
+[ext_resource type="PackedScene" uid="uid://cv6wcytphmrv8" path="res://scenes/prefabs/main_bell.tscn" id="15_bell"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/fall_respawn_zone.tscn" id="16_fall"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/counterweight_lever.tscn" id="17_lever"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/hint_lectern.tscn" id="18_lectern"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="19_hud"]
+[ext_resource type="PackedScene" uid="uid://du0rkxthtv7i3" path="res://scenes/prefabs/hint_lectern.tscn" id="18_lectern"]
+[ext_resource type="PackedScene" uid="uid://dm464yigwht54" path="res://scenes/hud.tscn" id="19_hud"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="20_pause"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_lower"]
@@ -39,125 +39,127 @@ size = Vector3(20, 1.4, 0.7)
 [sub_resource type="BoxShape3D" id="BoxShape3D_parapet"]
 size = Vector3(20, 1.4, 0.7)
 
-[node name="Level07_SummitBelfry" type="Node3D"]
+[node name="Level07_SummitBelfry" type="Node3D" unique_id=1904441502]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1569362292]
 environment = ExtResource("1_env")
 
-[node name="SummitSun" type="DirectionalLight3D" parent="."]
+[node name="SummitSun" type="DirectionalLight3D" parent="." unique_id=1059512776]
 transform = Transform3D(0.8, -0.4, 0.45, 0, 0.75, 0.66, -0.6, -0.53, 0.6, 0, 18, 0)
 light_color = Color(1, 0.88, 0.7, 1)
 light_energy = 1.75
 shadow_enabled = true
 directional_shadow_max_distance = 50.0
 
-[node name="LowerDeck" type="StaticBody3D" parent="."]
+[node name="LowerDeck" type="StaticBody3D" parent="." unique_id=830377714]
 
-[node name="Mesh" type="MeshInstance3D" parent="LowerDeck"]
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck" unique_id=451679776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 material_override = ExtResource("2_slate")
 mesh = SubResource("BoxMesh_lower")
 
-[node name="Collision" type="CollisionShape3D" parent="LowerDeck"]
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck" unique_id=1876791760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 shape = SubResource("BoxShape3D_lower")
 
-[node name="UpperBelfry" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -2.5)
+[node name="UpperBelfry" type="StaticBody3D" parent="." unique_id=1781909980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="UpperBelfry"]
+[node name="Mesh" type="MeshInstance3D" parent="UpperBelfry" unique_id=1477353186]
 material_override = ExtResource("4_cedar")
 mesh = SubResource("BoxMesh_upper")
 
-[node name="Collision" type="CollisionShape3D" parent="UpperBelfry"]
+[node name="Collision" type="CollisionShape3D" parent="UpperBelfry" unique_id=2050940311]
 shape = SubResource("BoxShape3D_upper")
 
-[node name="ParapetNorth" type="StaticBody3D" parent="."]
+[node name="ParapetNorth" type="StaticBody3D" parent="." unique_id=885156116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -9.65)
 
-[node name="Mesh" type="MeshInstance3D" parent="ParapetNorth"]
+[node name="Mesh" type="MeshInstance3D" parent="ParapetNorth" unique_id=1392306266]
 material_override = ExtResource("3_sand")
 mesh = SubResource("BoxMesh_parapet")
 
-[node name="Collision" type="CollisionShape3D" parent="ParapetNorth"]
+[node name="Collision" type="CollisionShape3D" parent="ParapetNorth" unique_id=1956657510]
 shape = SubResource("BoxShape3D_parapet")
 
-[node name="ParapetSouth" type="StaticBody3D" parent="."]
+[node name="ParapetSouth" type="StaticBody3D" parent="." unique_id=807200314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 9.65)
 
-[node name="Mesh" type="MeshInstance3D" parent="ParapetSouth"]
+[node name="Mesh" type="MeshInstance3D" parent="ParapetSouth" unique_id=99230570]
 material_override = ExtResource("3_sand")
 mesh = SubResource("BoxMesh_parapet")
 
-[node name="Collision" type="CollisionShape3D" parent="ParapetSouth"]
+[node name="Collision" type="CollisionShape3D" parent="ParapetSouth" unique_id=1866187539]
 shape = SubResource("BoxShape3D_parapet")
 
-[node name="EntryArch" parent="." instance=ExtResource("7_arch")]
+[node name="EntryArch" parent="." unique_id=739347663 instance=ExtResource("7_arch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2)
 
-[node name="PillarNW" parent="." instance=ExtResource("8_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.2, -8.0)
+[node name="PillarNW" parent="." unique_id=676647974 instance=ExtResource("8_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.2, -8)
 
-[node name="PillarNE" parent="." instance=ExtResource("8_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.2, -8.0)
+[node name="PillarNE" parent="." unique_id=533006173 instance=ExtResource("8_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.2, -8)
 
-[node name="PillarSW" parent="." instance=ExtResource("8_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.2, 3.0)
+[node name="PillarSW" parent="." unique_id=661793015 instance=ExtResource("8_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.2, 3)
 
-[node name="PillarSE" parent="." instance=ExtResource("8_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.2, 3.0)
+[node name="PillarSE" parent="." unique_id=908660369 instance=ExtResource("8_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.2, 3)
 
-[node name="BelfryStair" parent="." instance=ExtResource("9_stair")]
+[node name="BelfryStair" parent="." unique_id=1230084541 instance=ExtResource("9_stair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 4.8)
 
-[node name="UpperRail1" parent="." instance=ExtResource("10_rail")]
+[node name="UpperRail1" parent="." unique_id=1311992999 instance=ExtResource("10_rail")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.2, 3.4)
 
-[node name="CrackedWall" parent="." instance=ExtResource("14_cracked")]
+[node name="CrackedWall" parent="." unique_id=1343230227 instance=ExtResource("14_cracked")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 6.2)
 
-[node name="Hammer1" parent="." instance=ExtResource("12_hammer")]
+[node name="Hammer1" parent="." unique_id=474908866 instance=ExtResource("12_hammer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 1.5)
 
-[node name="Chime1" parent="." instance=ExtResource("13_chime")]
+[node name="Chime1" parent="." unique_id=53822723 instance=ExtResource("13_chime")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 4.2, -2.5)
 
-[node name="Chime2" parent="." instance=ExtResource("13_chime")]
+[node name="Chime2" parent="." unique_id=1227086334 instance=ExtResource("13_chime")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 4.2, -2.5)
 
-[node name="Chime3" parent="." instance=ExtResource("13_chime")]
+[node name="Chime3" parent="." unique_id=723700924 instance=ExtResource("13_chime")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -8.2)
 
-[node name="Brazier1" parent="." instance=ExtResource("11_brazier")]
+[node name="Brazier1" parent="." unique_id=1121136337 instance=ExtResource("11_brazier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 6.5)
 
-[node name="Brazier2" parent="." instance=ExtResource("11_brazier")]
+[node name="Brazier2" parent="." unique_id=996695559 instance=ExtResource("11_brazier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 6.5)
 
-[node name="Warden1" parent="." instance=ExtResource("6_warden")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.3, -2.0)
+[node name="Warden1" parent="." unique_id=816318505 instance=ExtResource("6_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.3, -2)
+point_a = NodePath("../PatrolPointA")
+point_b = NodePath("../PatrolPointB")
 
-[node name="GreatBell" parent="." instance=ExtResource("15_bell")]
+[node name="GreatBell" parent="." unique_id=944234494 instance=ExtResource("15_bell")]
 transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 2.2, -4.5)
 
-[node name="Player" parent="." instance=ExtResource("5_player")]
+[node name="Player" parent="." unique_id=732559968 instance=ExtResource("5_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8.6)
 
-[node name="FallRespawnZone" parent="." instance=ExtResource("16_fall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.0, 0)
+[node name="FallRespawnZone" parent="." unique_id=1651241693 instance=ExtResource("16_fall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
 
-[node name="CounterweightLever" parent="." instance=ExtResource("17_lever")]
+[node name="CounterweightLever" parent="." unique_id=989146354 instance=ExtResource("17_lever")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 5.2)
 
-[node name="HintLectern" parent="." instance=ExtResource("18_lectern")]
+[node name="HintLectern" parent="." unique_id=780559022 instance=ExtResource("18_lectern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 7.2)
 
-[node name="PatrolPointA" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.3, -2.0)
+[node name="PatrolPointA" type="Marker3D" parent="." unique_id=1825306683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.3, -2)
 
-[node name="PatrolPointB" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.3, -2.0)
+[node name="PatrolPointB" type="Marker3D" parent="." unique_id=1331511098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.3, -2)
 
-[node name="HUD" parent="." instance=ExtResource("19_hud")]
+[node name="HUD" parent="." unique_id=1416777113 instance=ExtResource("19_hud")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("20_pause")]
+[node name="PauseMenu" parent="." unique_id=418327322 instance=ExtResource("20_pause")]

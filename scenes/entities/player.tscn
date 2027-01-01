@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://b874tcxxt5xc2"]
 
+[ext_resource type="Script" uid="uid://j67mum3au1wh" path="res://scripts/player.gd" id="1_1ie0h"]
 [ext_resource type="Material" path="res://materials/aged_bronze.tres" id="1_bronze"]
 [ext_resource type="Material" path="res://materials/forged_brass.tres" id="2_brass"]
 
@@ -7,41 +8,46 @@
 radius = 0.38
 height = 1.75
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_bell"]
-top_radius = 0.05
-bottom_radius = 0.11
-height = 0.18
-radial_segments = 10
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_handle"]
 top_radius = 0.018
 bottom_radius = 0.022
 height = 0.14
 radial_segments = 8
 
-[node name="Player" type="CharacterBody3D"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_bell"]
+top_radius = 0.05
+bottom_radius = 0.11
+height = 0.18
+radial_segments = 10
 
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="Player" type="CharacterBody3D" unique_id=464601198]
+script = ExtResource("1_1ie0h")
+walk_speed = null
+sprint_speed = null
+jump_velocity = null
+mouse_sensitivity = null
+strike_range = null
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=26354133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=372413106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
-fov = 75.0
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1946659611]
 
-[node name="InteractRay" type="RayCast3D" parent="Head"]
+[node name="InteractRay" type="RayCast3D" parent="Head" unique_id=845760459]
 target_position = Vector3(0, 0, -4.5)
 
-[node name="HandBell" type="Node3D" parent="Head"]
+[node name="HandBell" type="Node3D" parent="Head" unique_id=880335195]
 transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 0.32, -0.26, -0.45)
 
-[node name="Handle" type="MeshInstance3D" parent="Head/HandBell"]
+[node name="Handle" type="MeshInstance3D" parent="Head/HandBell" unique_id=1169752652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
 material_override = ExtResource("2_brass")
 mesh = SubResource("CylinderMesh_handle")
 
-[node name="BellCup" type="MeshInstance3D" parent="Head/HandBell"]
+[node name="BellCup" type="MeshInstance3D" parent="Head/HandBell" unique_id=1067497618]
 material_override = ExtResource("1_bronze")
 mesh = SubResource("CylinderMesh_bell")

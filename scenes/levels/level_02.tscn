@@ -5,24 +5,24 @@
 [ext_resource type="Material" uid="uid://bali0hmqykgov" path="res://materials/sandstone.tres" id="3_sand"]
 [ext_resource type="Material" uid="uid://blx4tkis1v1lu" path="res://materials/dark_cedar.tres" id="5_cedar"]
 [ext_resource type="Material" path="res://materials/muted_ivy.tres" id="6_ivy"]
-[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="7_player"]
-[ext_resource type="PackedScene" path="res://scenes/entities/warden.tscn" id="8_warden"]
+[ext_resource type="PackedScene" uid="uid://b874tcxxt5xc2" path="res://scenes/entities/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" uid="uid://dc4m5yswbipor" path="res://scenes/entities/warden.tscn" id="8_warden"]
 [ext_resource type="PackedScene" uid="uid://cn4gb3teewl0u" path="res://scenes/prefabs/archway.tscn" id="9_arch"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/pillar.tscn" id="10_pillar"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/wooden_stair.tscn" id="11_stair"]
+[ext_resource type="PackedScene" uid="uid://b8g8ihdb5sslq" path="res://scenes/prefabs/wooden_stair.tscn" id="11_stair"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/railing.tscn" id="12_rail"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/brazier.tscn" id="13_brazier"]
+[ext_resource type="PackedScene" uid="uid://dinui7qtviijd" path="res://scenes/prefabs/brazier.tscn" id="13_brazier"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/crate.tscn" id="14_crate"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/barrel.tscn" id="15_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/bench.tscn" id="16_bench"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/lure_chime.tscn" id="17_chime"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="18_bell"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/spire_landmark.tscn" id="19_spire"]
+[ext_resource type="PackedScene" uid="uid://cosd86wsavk2r" path="res://scenes/prefabs/lure_chime.tscn" id="17_chime"]
+[ext_resource type="PackedScene" uid="uid://cv6wcytphmrv8" path="res://scenes/prefabs/main_bell.tscn" id="18_bell"]
+[ext_resource type="PackedScene" uid="uid://ddaxeatgca4ma" path="res://scenes/prefabs/spire_landmark.tscn" id="19_spire"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/awning.tscn" id="20_awning"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/hint_lectern.tscn" id="21_lectern"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/gate_key.tscn" id="22_key"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/locked_gate.tscn" id="23_gate"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="24_hud"]
+[ext_resource type="PackedScene" uid="uid://du0rkxthtv7i3" path="res://scenes/prefabs/hint_lectern.tscn" id="21_lectern"]
+[ext_resource type="PackedScene" uid="uid://ca8rfgv451ijb" path="res://scenes/prefabs/gate_key.tscn" id="22_key"]
+[ext_resource type="PackedScene" uid="uid://bvs1nfo13b41n" path="res://scenes/prefabs/locked_gate.tscn" id="23_gate"]
+[ext_resource type="PackedScene" uid="uid://dm464yigwht54" path="res://scenes/hud.tscn" id="24_hud"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="25_pause"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
@@ -174,6 +174,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.2, -10.2)
 
 [node name="Warden1" parent="." unique_id=1949863833 instance=ExtResource("8_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1, -8.5)
+point_a = NodePath("../PatrolPointA")
+point_b = NodePath("../PatrolPointB")
 
 [node name="Crate1" parent="." unique_id=1928243121 instance=ExtResource("14_crate")]
 transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, -9.2, 0.45, 2)
@@ -199,15 +201,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.1, -8.5)
 [node name="Player" parent="." unique_id=364198466 instance=ExtResource("7_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.1, 12)
 
-[node name="HintLectern" parent="." instance=ExtResource("21_lectern")]
+[node name="HintLectern" parent="." unique_id=238205996 instance=ExtResource("21_lectern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 8.8)
 
-[node name="GateKey" parent="." instance=ExtResource("22_key")]
+[node name="GateKey" parent="." unique_id=1066568112 instance=ExtResource("22_key")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.5, -2.2)
 
-[node name="LockedGate" parent="." instance=ExtResource("23_gate")]
+[node name="LockedGate" parent="." unique_id=243254661 instance=ExtResource("23_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 0.8)
 
-[node name="HUD" parent="." instance=ExtResource("24_hud")]
+[node name="HUD" parent="." unique_id=636743771 instance=ExtResource("24_hud")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("25_pause")]
+[node name="PauseMenu" parent="." unique_id=1931751211 instance=ExtResource("25_pause")]

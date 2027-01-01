@@ -5,15 +5,15 @@
 [ext_resource type="Material" path="res://materials/wrought_iron.tres" id="3_iron"]
 [ext_resource type="Material" path="res://materials/lime_plaster.tres" id="4_plaster"]
 [ext_resource type="Material" uid="uid://docdg826ycl1v" path="res://materials/mossy_slate.tres" id="5_slate"]
-[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="6_player"]
-[ext_resource type="PackedScene" path="res://scenes/entities/warden.tscn" id="7_warden"]
+[ext_resource type="PackedScene" uid="uid://b874tcxxt5xc2" path="res://scenes/entities/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" uid="uid://dc4m5yswbipor" path="res://scenes/entities/warden.tscn" id="7_warden"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/crate.tscn" id="13_crate"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/barrel.tscn" id="14_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/candle_sconce.tscn" id="15_sconce"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/bookcase.tscn" id="16_book"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="17_bell"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/hint_lectern.tscn" id="18_lectern"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="19_hud"]
+[ext_resource type="PackedScene" uid="uid://dii0o1nurrju0" path="res://scenes/prefabs/bookcase.tscn" id="16_book"]
+[ext_resource type="PackedScene" uid="uid://cv6wcytphmrv8" path="res://scenes/prefabs/main_bell.tscn" id="17_bell"]
+[ext_resource type="PackedScene" uid="uid://du0rkxthtv7i3" path="res://scenes/prefabs/hint_lectern.tscn" id="18_lectern"]
+[ext_resource type="PackedScene" uid="uid://dm464yigwht54" path="res://scenes/hud.tscn" id="19_hud"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="20_pause"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
@@ -133,6 +133,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.15, 1.2)
 
 [node name="Warden1" parent="." unique_id=1384351389 instance=ExtResource("7_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.1, -2.8)
+point_a = NodePath("../PatrolPointA")
+point_b = NodePath("../PatrolPointB")
 
 [node name="Crate1" parent="." unique_id=1692158939 instance=ExtResource("13_crate")]
 transform = Transform3D(0.98, 0, 0.12, 0, 1, 0, -0.12, 0, 0.98, 3.8, 0.55, -0.4)
@@ -150,20 +152,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2, 0.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.8, 2.2)
 
 [node name="Player" parent="." unique_id=427757749 instance=ExtResource("6_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.1, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6.5)
 
-[node name="MainBell" parent="." instance=ExtResource("17_bell")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.55, -5.0)
+[node name="MainBell" parent="." unique_id=2119619827 instance=ExtResource("17_bell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.55, -5)
 
-[node name="HintLectern" parent="." instance=ExtResource("18_lectern")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 3.0)
+[node name="HintLectern" parent="." unique_id=2141512447 instance=ExtResource("18_lectern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 3)
 
-[node name="PatrolPointA" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0.1, -5.5)
+[node name="PatrolPointA" type="Marker3D" parent="." unique_id=2085818057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, -5.5)
 
-[node name="PatrolPointB" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0.1, -5.5)
+[node name="PatrolPointB" type="Marker3D" parent="." unique_id=71619008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -5.5)
 
-[node name="HUD" parent="." instance=ExtResource("19_hud")]
+[node name="HUD" parent="." unique_id=1378602223 instance=ExtResource("19_hud")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("20_pause")]
+[node name="PauseMenu" parent="." unique_id=1912098305 instance=ExtResource("20_pause")]

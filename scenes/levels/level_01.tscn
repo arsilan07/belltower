@@ -60,7 +60,7 @@ directional_shadow_max_distance = 45.0
 [node name="CourtyardFloor" type="StaticBody3D" parent="." unique_id=1879257212]
 
 [node name="Mesh" type="MeshInstance3D" parent="CourtyardFloor" unique_id=720391684]
-transform = Transform3D(-0.10306504, 0.28203958, -0.95385075, 0.105476044, 0.95664984, 0.2714701, 0.9890664, -0.07262934, -0.12834562, 10.647295, -2.4533815, -4.3548527)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 material_override = ExtResource("2_cobble")
 mesh = SubResource("BoxMesh_floor")
 
@@ -128,7 +128,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -4.5)
 
 [node name="TerraceStair" parent="." unique_id=1672303905 instance=ExtResource("8_stair")]
-transform = Transform3D(-0.10771364, 0.9940879, -0.0136813, -0.45109078, -0.03660492, 0.8917269, 0.8859546, 0.10222268, 0.45236644, 0.426134, 0.23125827, -3.1499097)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -2.5)
 
 [node name="TerraceRail1" parent="." unique_id=628515176 instance=ExtResource("9_rail")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 2, -4.1)
@@ -143,7 +143,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 7.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2, -6)
 
 [node name="CrackedWall" parent="." unique_id=1124264045 instance=ExtResource("14_cracked")]
-transform = Transform3D(0.99689215, -0.06610568, 0.042849157, 0.06762913, 0.99709165, -0.0351355, -0.04040188, 0.037924156, 0.9984635, 3.31956, -1.4153752, -1.2750468)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.6)
 
 [node name="MainBell" parent="." unique_id=1467490351 instance=ExtResource("15_bell")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2, -9.5)

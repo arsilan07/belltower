@@ -59,7 +59,7 @@ directional_shadow_max_distance = 45.0
 [node name="QuarryFloor" type="StaticBody3D" parent="." unique_id=1588756410]
 
 [node name="Mesh" type="MeshInstance3D" parent="QuarryFloor" unique_id=1619607645]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.271616, -3.3277607, -5.8806887)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 material_override = ExtResource("2_slate")
 mesh = SubResource("BoxMesh_floor")
 

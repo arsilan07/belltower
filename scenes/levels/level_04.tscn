@@ -61,7 +61,7 @@ directional_shadow_max_distance = 32.0
 [node name="ArchiveFloor" type="StaticBody3D" parent="." unique_id=537594203]
 
 [node name="Mesh" type="MeshInstance3D" parent="ArchiveFloor" unique_id=1129870936]
-transform = Transform3D(0.9981582, -0.05104457, 0.03278186, 0.051947415, 0.9982764, -0.027306061, -0.031331517, 0.028958715, 0.9990895, 13.362214, -3.082109, -5.536797)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 material_override = ExtResource("2_cobble")
 mesh = SubResource("BoxMesh_floor")
 

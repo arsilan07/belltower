@@ -74,7 +74,6 @@ shape = SubResource("BoxShape3D_pier")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.225, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="BridgeDeck" unique_id=1477795631]
-transform = Transform3D(0.95606273, 0.2931621, 0, -0.2931621, 0.95606273, 0, 0, 0, 1, 7.279228, -0.41846076, -3.7161644)
 material_override = ExtResource("4_cedar")
 mesh = SubResource("BoxMesh_deck")
 

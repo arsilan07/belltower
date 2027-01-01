@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://batky75vnv342"]
 
 [ext_resource type="Environment" uid="uid://rbrcbvk0vkik" path="res://environments/env_afternoon.tres" id="1_env"]
+[ext_resource type="Script" uid="uid://ebltuluxbg7f" path="res://scripts/main_menu.gd" id="1_rtw2f"]
 [ext_resource type="Material" uid="uid://cxsi0j3vk0itv" path="res://materials/cobblestone.tres" id="2_cobble"]
 [ext_resource type="PackedScene" uid="uid://cn4gb3teewl0u" path="res://scenes/prefabs/archway.tscn" id="3_arch"]
 [ext_resource type="PackedScene" uid="uid://dinui7qtviijd" path="res://scenes/prefabs/brazier.tscn" id="4_brazier"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/main_bell.tscn" id="5_bell"]
+[ext_resource type="PackedScene" uid="uid://cv6wcytphmrv8" path="res://scenes/prefabs/main_bell.tscn" id="5_bell"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(15.913086, 0.4, 16)
 
 [node name="MainMenu" type="Node3D" unique_id=901025649]
+script = ExtResource("1_rtw2f")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1134437584]
 environment = ExtResource("1_env")
